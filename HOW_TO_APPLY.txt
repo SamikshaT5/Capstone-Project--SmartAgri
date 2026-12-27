@@ -1,0 +1,68 @@
+SMART AGRICULTURE — CHATBOT REMOVAL PATCH
+===========================================
+Base project: smart-agriculture-advanced-chatbot.zip (latest tested package)
+This patch removes only AI Farming Assistant/Gemini chat integration.
+No changes to ML training, trained models, datasets, prediction logic,
+history, reports, retraining, database configuration or language switching.
+
+INSTALL (Windows)
+-----------------
+1. Stop FastAPI and Vite (Ctrl+C in each terminal).
+2. Back up your current D:\Documents\smart-agriculture directory.
+3. Extract this ZIP directly INTO D:\Documents\smart-agriculture,
+   allowing it to merge folders and replace matching files.
+   You should end up with backend\app\main.py, NOT
+   smart-agriculture\smart-agriculture\backend\app\main.py.
+4. DELETE ONLY these old chatbot files if they still exist:
+   backend\app\chat_ai.py
+   backend\tests\test_advanced_chat.py
+   frontend\src\components\Chat.jsx
+   ADVANCED_CHATBOT_SETUP.md
+5. KEEP your existing .env, backend\agriculture.db, backend\datasets,
+   backend\saved_models and backend\metrics. Do NOT delete or replace them.
+   OPENAI_/CHAT_ settings in your actual .env are no longer used, but can be
+   manually removed later; ADMIN_TOKEN and FRONTEND_ORIGINS must be kept.
+6. Run tests and restart (commands below).
+
+BACKEND (from D:\Documents\smart-agriculture\backend)
+  .\.venv\Scripts\python.exe -m pytest -q
+  .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+
+FRONTEND (from D:\Documents\smart-agriculture\frontend)
+  npm run test:static
+  npm test
+  npm run build
+  npm run dev
+
+VERIFICATION
+------------
+* http://127.0.0.1:8000/docs does NOT list POST /api/chat.
+* Prediction routes for crop/fertilizer/yield still work; History and
+  Farm Report pages function as before; all three languages still work.
+* Admin retraining continues to use ADMIN_TOKEN.
+
+TESTS DONE IN SANDBOX
+---------------------
+Backend pytest: 26 passed (model artifacts loaded with a sklearn version warning
+on the Linux runtime, where sklearn 1.8.0 was used for 1.9.0-trained models).
+Frontend static: 6 passed; JSX parsing and full browser/build are not verified
+in this environment due to missing installed Node dependencies.
+
+FILE CHANGES
+------------
+REPLACE  backend/app/main.py
+REPLACE  frontend/src/App.jsx
+REPLACE  frontend/src/pages/Pages.jsx
+REPLACE  frontend/src/locales/en.json
+REPLACE  frontend/src/locales/mr.json
+REPLACE  frontend/src/locales/hi.json
+REPLACE  backend/tests/test_api.py
+REPLACE  backend/tests/test_quality_audit.py
+REPLACE  frontend/tests/static-check.cjs
+REPLACE  frontend/src/frontend-smoke.test.js
+REPLACE  .env.example
+DELETE   frontend/src/components/Chat.jsx
+DELETE   backend/app/chat_ai.py
+DELETE   backend/tests/test_advanced_chat.py
+DELETE   ADVANCED_CHATBOT_SETUP.md
+

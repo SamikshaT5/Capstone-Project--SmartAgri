@@ -1,0 +1,29 @@
+{
+  "name": "smart-agriculture",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:static": "node --test tests/static-check.cjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "axios": "^1.7.0",
+    "i18next": "^24.0.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^15.0.0",
+    "react-router-dom": "^6.27.0",
+    "recharts": "^2.13.0",
+    "tailwindcss": "^3.4.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

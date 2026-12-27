@@ -1,0 +1,1 @@
+import axios from 'axios';export const api=axios.create({baseURL:import.meta.env.VITE_API_URL||'/api',timeout:110000});export const errorText=e=>typeof e.response?.data?.detail==='string'?e.response.data.detail:JSON.stringify(e.response?.data?.detail||e.message);

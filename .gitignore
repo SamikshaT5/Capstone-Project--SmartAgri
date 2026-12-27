@@ -1,0 +1,11 @@
+.env
+node_modules/
+__pycache__/
+.pytest_cache/
+*.db
+backend/saved_models/*.joblib
+backend/saved_models/*.pointer
+backend/metrics/*.json
+frontend/dist/
+
+.venv/

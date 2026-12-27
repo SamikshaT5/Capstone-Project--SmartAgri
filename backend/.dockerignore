@@ -1,0 +1,12 @@
+# Avoid baking credentials, personal farm history or machine-specific packages into images.
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+*.sqlite*
+tests/
+*.log
